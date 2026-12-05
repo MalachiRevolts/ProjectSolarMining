@@ -48,154 +48,217 @@ views:
               - from: 80
                 to: 100
                 color: '#4CAF50'
-          - type: custom:apexcharts-card
-            update_delay: 5s
-            graph_span: 12h
-            header:
-              show: true
-              title: Excess Solar Power
-              show_states: true
-              colorize_states: true
-            apex_config:
-              yaxis:
-                - decimalsInFloat: 0
-              stroke:
-                width: 2.5
-                curve: stepline
-              grid:
-                borderColor: gray
-                strokeDashArray: 0
-            series:
+          - type: custom:plotly-graph
+            hours_to_show: 12h
+            refresh_interval: 5s
+            entities:
               - entity: sensor.excess_solar_power
-                unit: W
-                type: area
-                color: '#4CAF50'
-                opacity: 0.45
-                show:
-                  name_in_header: false
-          - type: custom:apexcharts-card
-            update_delay: 5s
-            graph_span: 12h
-            header:
-              show: true
-              title: Mining Power Split - Solar vs Grid
-              show_states: true
-              colorize_states: true
-            apex_config:
+                unit_of_measurement: W
+                fill: tozeroy
+                fillcolor: rgba(76, 175, 80, 0.4)
+                line:
+                  color: '#4CAF50'
+                  width: 3
+                  shape: hv
+                showlegend: false
+                show_value: true
+            layout:
+              title:
+                text: Excess Solar Power
+                x: 0
+                xanchor: left
+                pad:
+                  l: 15
+                  t: 15
+                font:
+                  weight: bold
+              hovermode: x unified
+              dragmode: false
+              margin:
+                t: 60
+                l: 50
+                r: 60
+                b: 40
+              xaxis:
+                tickformat: '%H:%M'
+                fixedrange: true
               yaxis:
-                - decimalsInFloat: 0
-              stroke:
-                width: 2.5
-                curve: stepline
-              grid:
-                borderColor: gray
-                strokeDashArray: 0
-            series:
+                fixedrange: true
+            config:
+              displayModeBar: false
+              scrollZoom: false
+            extended_touch_support: false
+            card_mod:
+              style: |
+                #reset {
+                  display: none !important;
+                }
+          - type: custom:plotly-graph
+            hours_to_show: 12h
+            refresh_interval: 5s
+            entities:
               - entity: sensor.mining_pool_solar_power_usage
                 name: Solar
-                unit: W
-                type: area
-                color: '#4CAF50'
-                opacity: 0.4
-                extend_to: now
-                fill_raw: last
-                show:
-                  legend_value: false
-                  name_in_header: false
+                unit_of_measurement: W
+                fill: tozeroy
+                fillcolor: rgba(76, 175, 80, 0.4)
+                line:
+                  color: '#4CAF50'
+                  width: 3
+                  shape: hv
+                extend_to_present: true
+                show_value: true
+                showlegend: false
               - entity: sensor.mining_pool_grid_power_usage
                 name: Grid
-                unit: W
-                type: area
-                color: '#F44336'
-                opacity: 0.4
-                invert: true
-                extend_to: now
-                fill_raw: last
-                show:
-                  legend_value: false
-                  name_in_header: false
-          - type: custom:apexcharts-card
-            update_delay: 5s
-            graph_span: 7d
-            span:
-              end: day
-            header:
-              show: true
-              title: Mining Daily Energy Split - Solar vs Grid
-              show_states: true
-              colorize_states: true
-            apex_config:
-              plotOptions:
-                bar:
-                  columnWidth: 50%
-              stroke:
-                width: 1
-              grid:
-                borderColor: gray
-                strokeDashArray: 0
+                unit_of_measurement: W
+                fill: tozeroy
+                fillcolor: rgba(244, 67, 54, 0.4)
+                line:
+                  color: '#F44336'
+                  width: 3
+                  shape: hv
+                extend_to_present: true
+                show_value: true
+                showlegend: false
+                filters:
+                  - map_y: -y
+            layout:
+              title:
+                text: Mining Power Split - Solar vs Grid
+                x: 0
+                xanchor: left
+                pad:
+                  l: 15
+                  t: 15
+                font:
+                  weight: bold
+              hovermode: x unified
+              dragmode: false
+              margin:
+                t: 60
+                l: 50
+                r: 60
+                b: 40
               xaxis:
-                labels:
-                  format: dd MMM
+                tickformat: '%H:%M'
+                fixedrange: true
               yaxis:
-                decimalsInFloat: 2
-                min: 0
-            series:
+                fixedrange: true
+            config:
+              displayModeBar: false
+              scrollZoom: false
+            extended_touch_support: false
+            card_mod:
+              style: |
+                #reset {
+                  display: none !important;
+                }
+          - type: custom:plotly-graph
+            hours_to_show: 7d
+            refresh_interval: 5
+            entities:
               - entity: sensor.mining_pool_solar_daily
                 name: Solar
-                type: column
-                color: '#4CAF50'
-                unit: kWh
-                float_precision: 2
-                group_by:
-                  func: max
-                  duration: 1439m
-                show:
-                  legend_value: false
-                  name_in_header: false
+                type: bar
+                period: day
+                statistic: state
+                marker:
+                  color: '#4CAF50'
+                unit_of_measurement: kWh
               - entity: sensor.mining_pool_grid_daily
                 name: Grid
-                type: column
-                color: '#F44336'
-                unit: kWh
-                float_precision: 2
-                group_by:
-                  func: max
-                  duration: 1439m
-                show:
-                  legend_value: false
-                  name_in_header: false
+                type: bar
+                period: day
+                statistic: state
+                marker:
+                  color: '#F44336'
+                unit_of_measurement: kWh
+            defaults:
+              yaxes:
+                rangemode: tozero
+                fixedrange: false
+            layout:
+              title:
+                text: Mining Daily Energy Split - Solar vs Grid
+                x: 0
+                xanchor: left
+                pad:
+                  l: 15
+                  t: 15
+                font:
+                  weight: bold
+              hovermode: x unified
+              dragmode: false
+              margin:
+                t: 75
+                l: 50
+                r: 20
+                b: 40
+              xaxis:
+                tickformat: '%d/%m'
+                fixedrange: true
+              yaxis:
+                fixedrange: true
+              barmode: group
+              bargap: 0.05
+            config:
+              displayModeBar: false
+              scrollZoom: false
+            extended_touch_support: false
+            card_mod:
+              style: |
+                #reset {
+                  display: none !important;
+                }
       - type: grid
         cards:
           - type: custom:mushroom-title-card
             title: Mining Pool Miners Overview
-          - type: custom:apexcharts-card
-            update_delay: 5s
-            graph_span: 12h
-            header:
-              show: true
-              title: Miners Online
-              show_states: true
-              colorize_states: true
-            apex_config:
-              yaxis:
-                decimalsInFloat: 0
-                min: 0
-                max: 5
-              stroke:
-                width: 4
-                curve: stepline
-              grid:
-                borderColor: gray
-                strokeDashArray: 0
-            series:
+          - type: custom:plotly-graph
+            hours_to_show: 12h
+            refresh_interval: 5s
+            entities:
               - entity: sensor.mining_pool_online_miners
-                type: area
-                color: '#4CAF50'
-                opacity: 0.45
-                extend_to: now
-                fill_raw: last
-                show:
-                  name_in_header: false
+                fill: tozeroy
+                fillcolor: rgba(76, 175, 80, 0.4)
+                line:
+                  color: '#4CAF50'
+                  width: 3
+                  shape: hv
+                showlegend: false
+                show_value: true
+            layout:
+              title:
+                text: Miners Online
+                x: 0
+                xanchor: left
+                pad:
+                  l: 15
+                  t: 15
+                font:
+                  weight: bold
+              hovermode: x unified
+              dragmode: false
+              margin:
+                t: 60
+                l: 50
+                r: 60
+                b: 40
+              xaxis:
+                tickformat: '%H:%M'
+                fixedrange: true
+              yaxis:
+                fixedrange: true
+            config:
+              displayModeBar: false
+              scrollZoom: false
+            extended_touch_support: false
+            card_mod:
+              style: |
+                #reset {
+                  display: none !important;
+                }
           - type: custom:waterfall-history-card
             hours: 12
             entities:
@@ -210,7 +273,7 @@ views:
             inline_layout: false
             color_on: '#4CAF50'
             show_icons: true
-            title: ' '
+            title: " "
             height: 48
             color_off: '#607D8B'
             color_unknown: '#1C1C1C'
@@ -326,6 +389,7 @@ views:
                 name: Shutdown Threshold Met Minimum Minutes
                 icon: mdi:stop-circle-outline
                 attribute: excess_solar_power_met_min_minutes
+            color: none
         visibility:
           - condition: state
             entity: input_boolean.mining_pool_show_advanced
