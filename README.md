@@ -88,12 +88,12 @@ Use "Requirements Override" to force a miner on, regardless of power.
 - Home Assistant integration "Meteorologisk institutt (Met.no)"
 - Home Assistant integration "Sun"
 - Home Assistant integration "Moon"
-- HACS integration "Weather Forecast Card"
-- HACS integration "Horizon Card"
-- HACS integration "Mushroom"
-- HACS integration "apexcharts-card"
-- HACS integration "Horizontal Waterfall History Card"
-- HACS integration "card-mod"
+- Marketplace "Weather Forecast Card"
+- Marketplace "Horizon Card"
+- Marketplace "Mushroom"
+- Marketplace "Plotly Graph Card"
+- Marketplace "Horizontal Waterfall History Card"
+- Marketplace "card-mod"
 - Grid return sensor in Watt setup in Home Assistant (Used to evaluate excess solar power)
 - Zigbee smart plug (e.g., Innr SP 240) setup in Home Assistant
 - Powerstrip
