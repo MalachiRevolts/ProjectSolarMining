@@ -768,79 +768,98 @@ views:
                 entity: sensor.network_difficulty
                 tap_action:
                   action: more-info
-          - type: custom:apexcharts-card
-            update_delay: 5s
-            graph_span: 12h
-            header:
-              show: true
-              title: Mining Pool Hashrate
-              show_states: true
-              colorize_states: true
-            apex_config:
-              chart:
-                height: 50%
-              xaxis:
-                show: false
-                labels:
-                  show: false
-                axisBorder:
-                  show: false
-                axisTicks:
-                  show: false
-              yaxis:
-                show: false
-              stroke:
-                width: 2.5
-                curve: smooth
-              grid:
-                show: false
-            series:
+          - type: custom:plotly-graph
+            hours_to_show: 12h
+            refresh_interval: 5s
+            entities:
               - entity: sensor.mining_pool_hashrate
-                unit: TH
-                type: area
-                color: '#F7931A'
-                opacity: 0.45
-                extend_to: now
-                fill_raw: last
-                show:
-                  name_in_header: false
-          - type: custom:apexcharts-card
-            update_delay: 5s
-            graph_span: 12h
-            header:
-              show: true
-              title: Mining Pool Power
-              show_states: true
-              colorize_states: true
-            apex_config:
-              chart:
-                height: 50%
+                unit_of_measurement: TH
+                fill: tozeroy
+                fillcolor: rgba(247, 147, 26, 0.45)
+                line:
+                  color: '#F7931A'
+                  width: 2.5
+                  shape: linear
+                extend_to_present: true
+                show_value: true
+                showlegend: false
+            layout:
+              height: 180
+              title:
+                text: Mining Pool Hashrate
+                x: 0
+                xanchor: left
+                pad:
+                  l: 15
+                  t: 15
+                font:
+                  weight: bold
+              hovermode: x unified
+              dragmode: false
+              margin:
+                t: 60
+                l: 20
+                r: 60
+                b: 40
               xaxis:
-                show: false
-                labels:
-                  show: false
-                axisBorder:
-                  show: false
-                axisTicks:
-                  show: false
+                visible: false
               yaxis:
-                show: false
-              stroke:
-                width: 2.5
-                curve: stepline
-              grid:
-                show: false
-            series:
+                visible: false
+            config:
+              displayModeBar: false
+              scrollZoom: false
+            extended_touch_support: false
+            card_mod:
+              style: |
+                #reset {
+                  display: none !important;
+                }
+          - type: custom:plotly-graph
+            hours_to_show: 12h
+            refresh_interval: 5s
+            entities:
               - entity: sensor.mining_pool_power
-                unit: W
-                type: area
-                color: '#4CAF50'
-                opacity: 0.45
-                extend_to: now
-                fill_raw: last
-                float_precision: 0
-                show:
-                  name_in_header: false
+                unit_of_measurement: W
+                fill: tozeroy
+                fillcolor: rgba(76, 175, 80, 0.4)
+                line:
+                  color: '#4CAF50'
+                  width: 2.5
+                  shape: linear
+                extend_to_present: true
+                show_value: true
+                showlegend: false
+            layout:
+              height: 180
+              title:
+                text: Mining Pool Power
+                x: 0
+                xanchor: left
+                pad:
+                  l: 15
+                  t: 15
+                font:
+                  weight: bold
+              hovermode: x unified
+              dragmode: false
+              margin:
+                t: 60
+                l: 20
+                r: 60
+                b: 40
+              xaxis:
+                visible: false
+              yaxis:
+                visible: false
+            config:
+              displayModeBar: false
+              scrollZoom: false
+            extended_touch_support: false
+            card_mod:
+              style: |
+                #reset {
+                  display: none !important;
+                }
           - type: custom:mushroom-entity-card
             entity: sensor.mining_pool_total_found_blocks
             grid_options:
